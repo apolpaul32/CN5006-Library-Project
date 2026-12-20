@@ -1,39 +1,32 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
-$pageTitle = 'Δημοτική Βιβλιοθήκη';
-require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
+require_login();
+$pageTitle = 'Dashboard';
+require_once __DIR__ . '/../includes/header.php';
+$role = $_SESSION['role_name'];
 ?>
-<section class="hero">
-  <div class="hero-copy">
-    <span class="eyebrow">Γνώση • Πολιτισμός • Κοινότητα</span>
-    <h1>Καλώς ήρθατε στη Δημοτική Βιβλιοθήκη</h1>
-    <p>Ένας ανοιχτός χώρος μάθησης και ανακάλυψης. Αναζητήστε το επόμενο αγαπημένο σας βιβλίο, ενημερωθείτε για τις δράσεις μας και γίνετε μέλος της βιβλιοθήκης.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="register.php">Γίνε μέλος</a>
-      <a class="btn btn-outline" href="login.php">Σύνδεση</a>
-    </div>
+<main class="container dashboard">
+  <div class="dashboard-heading"><div><span class="eyebrow">Προσωπικός χώρος</span><h1>Καλώς ήρθες, <?= e($_SESSION['username']) ?>!</h1><p class="muted">Έχεις συνδεθεί ως <strong><?= e($role) ?></strong>.</p></div><span class="role-pill"><?= e($role) ?></span></div>
+  <div class="dashboard-grid">
+    <section class="dashboard-main">
+      <h2>Το περιβάλλον εργασίας σου</h2>
+      <p>Από εδώ θα έχεις πρόσβαση στις υπηρεσίες που αντιστοιχούν στον ρόλο σου. Οι λειτουργίες καταλόγου, κρατήσεων και δανεισμών θα ενεργοποιηθούν στο επόμενο μέρος της εργασίας.</p>
+      <?php if ($role === 'Μέλος'): ?>
+        <div class="quick-links">
+          <a class="quick-card" href="member/books.php"><span>📖</span><strong>Κατάλογος βιβλίων</strong><small>Προβολή διαθέσιμων τίτλων</small></a>
+          <a class="quick-card" href="member/reservations.php"><span>🗓️</span><strong>Οι κρατήσεις μου</strong><small>Διαχείριση κρατήσεων</small></a>
+          <a class="quick-card" href="member/loans.php"><span>📚</span><strong>Οι δανεισμοί μου</strong><small>Ιστορικό δανεισμών</small></a>
+        </div>
+      <?php else: ?>
+        <div class="quick-links">
+          <a class="quick-card" href="librarian/books.php"><span>📖</span><strong>Διαχείριση βιβλίων</strong><small>Κατάλογος και αντίτυπα</small></a>
+          <a class="quick-card" href="librarian/reservations.php"><span>🗓️</span><strong>Κρατήσεις</strong><small>Επισκόπηση αιτημάτων</small></a>
+          <a class="quick-card" href="librarian/loans.php"><span>📚</span><strong>Δανεισμοί</strong><small>Επισκόπηση δανεισμών</small></a>
+          <a class="quick-card" href="librarian/users.php"><span>👥</span><strong>Χρήστες</strong><small>Διαχείριση μελών</small></a>
+        </div>
+      <?php endif; ?>
+    </section>
+    <aside class="dashboard-aside"><div class="aside-icon">✦</div><h3>Μικρή υπενθύμιση</h3><p>Η βιβλιοθήκη είναι ένας κοινός χώρος. Φρόντιζε τα βιβλία και σεβάσου τον χρόνο των υπόλοιπων αναγνωστών.</p></aside>
   </div>
-  <div class="hero-art" role="img" aria-label="Εικονογράφηση βιβλίων">
-    <div class="book-stack"><span></span><span></span><span></span><span></span></div>
-    <div class="art-caption">Η γνώση είναι για όλους.</div>
-  </div>
-</section>
-<section class="section-grid">
-  <article class="info-card">
-    <div class="card-icon">📚</div><h2>Η βιβλιοθήκη μας</h2>
-    <p>Συγκεντρώνουμε έντυπο και ψηφιακό υλικό για όλες τις ηλικίες, με στόχο την καλλιέργεια της φιλαναγνωσίας και τη δια βίου μάθηση.</p>
-  </article>
-  <article class="info-card">
-    <div class="card-icon">🕰️</div><h2>Ωράριο λειτουργίας</h2>
-    <p>Δευτέρα–Παρασκευή: 09:00–20:00<br>Σάββατο: 09:00–14:00<br>Κυριακή: Κλειστά</p>
-  </article>
-  <article class="info-card">
-    <div class="card-icon">🤝</div><h2>Γίνετε μέλος</h2>
-    <p>Δημιουργήστε λογαριασμό για να αποκτήσετε πρόσβαση στις υπηρεσίες της βιβλιοθήκης και στο προσωπικό σας περιβάλλον.</p>
-  </article>
-</section>
-<section class="location-section">
-  <div><span class="eyebrow">Επισκεφθείτε μας</span><h2>Πού θα μας βρείτε</h2><p>Ο χάρτης δείχνει ενδεικτική τοποθεσία. Πριν από την τελική παρουσίαση, αντικαταστήστε τις συντεταγμένες με την πραγματική διεύθυνση της βιβλιοθήκης που θα επιλέξετε.</p><p><strong>Διεύθυνση:</strong> Κεντρική Πλατεία, Αθήνα</p></div>
-  <div id="library-map" class="map" aria-label="Χάρτης τοποθεσίας βιβλιοθήκης"></div>
-</section>
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+</main>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
